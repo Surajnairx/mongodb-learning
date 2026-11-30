@@ -1,8 +1,10 @@
+require('dotenv').config();
 const mongodb = require('mongodb');
 const MongoClient = mongodb.MongoClient;
 
+
 const mongoconnect = (cb) => {
-  MongoClient.connect('mongodb+srv://rinzler:rinzler%401234@cluster0.zpgsxap.mongodb.net/')
+  MongoClient.connect(process.env.MONGODB_URI)
     .then(
       result => {
         console.log('Connected to MongoDB');
