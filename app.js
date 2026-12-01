@@ -1,7 +1,6 @@
 const path = require('path');
 const express = require('express');
 const bodyParser = require('body-parser');
-const db = require('./util/db');
 
 const app = express();
 
@@ -13,15 +12,14 @@ app.use(express.static(path.join(__dirname, 'public')));  //this is a middleware
 const adminRoutes = require('./routes/admin');   //this is a middleware that will handle all the routes that start with /admin
 const shopRoutes = require('./routes/shop');   //this is a middleware that will handle all the routes that start with /shop
 const errorController = require('./controllers/error');   //this is a middleware that will handle all the routes that are not handled by the above two middlewares
-const mongoconnect = require('./util/db');   //this is a middleware that will connect to the database
+const mongoconnect = require('./util/db').mongoConnect;   //this is a middleware that will connect to the database
 
 
 // app.use('/admin', adminRoutes);
 // app.use(shopRoutes);
 app.use(errorController.get404);
 
-mongoconnect((client) => {
-    console.log(client)
+mongoconnect(() => {
     app.listen(3000);
 })
 
