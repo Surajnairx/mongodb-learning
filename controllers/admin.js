@@ -34,8 +34,8 @@ exports.getEditProduct = (req, res, next) => {
     const prodId = req.params.productId;
 
     Product.findById(prodId)
-        .then(([rows]) => {
-            if (!rows.length) {
+        .then((product) => {
+            if (!product) {
                 return res.redirect("/");
             }
 
@@ -43,7 +43,7 @@ exports.getEditProduct = (req, res, next) => {
                 pageTitle: "Edit Product",
                 path: "/admin/edit-product",
                 editing: editMode,
-                product: rows[0],
+                product: product,
             });
         })
         .catch(err => console.log(err));
