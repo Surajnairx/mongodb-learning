@@ -1,9 +1,8 @@
-const Cart = require('./cart');
+const getDb = require('../util/db').getDb;
 
 module.exports = class Product {
 
-    constructor(id, title, imageUrl, description, price) {
-        this.id = id;
+    constructor( title, imageUrl, price, description) {
         this.title = title;
         this.imageUrl = imageUrl;
         this.description = description;
@@ -12,26 +11,56 @@ module.exports = class Product {
 
     // Insert new product
     save() {
-        return 
+        const db = getDb();
+        return db.collection('products').insertOne(this).then(result => {
+            console.log('Product inserted', result);
+        })
+        .catch(err => {
+            console.log(err);
+        });
     }
 
     // Update existing product
     update() {
-        return 
+        const db = getDb();
+        return db.collection('products').updateOne(
+            { _id: this.id },
+            { $set: this }
+        ).then(result => {
+            console.log('Product updated', result);
+        }).catch(err => {
+            console.log(err);
+        });
     }
 
     // Fetch all products
     static fetchAll() {
-        return
+        const db = getDb();
+        return db.collection('products').find().toArray().then(products => {
+            return products;
+        }).catch(err => {
+            console.log(err);
+        });
     }
 
     // Find product by ID
     static findById(id) {
-        return 
+        const db = getDb();
+        return db.collection('products').findOne({ _id: id }).then(product => {
+            console.log('Product found', product);
+            return product;
+        }).catch(err => {
+            console.log(err);
+        });
     }
 
     // Delete product by ID
     static deleteById(id) {
-        return 
+        const db = getDb();
+        return db.collection('products').deleteOne({ _id: id }).then(result => {
+            console.log('Product deleted', result);
+        }).catch(err => {
+            console.log(err);
+        });
     }
 };

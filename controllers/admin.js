@@ -14,13 +14,7 @@ exports.getAddProduct = (req, res, next) => {
 exports.postAddProduct = (req, res, next) => {
     const { title, imageUrl, price, description } = req.body;
 
-    const product = new Product(
-        null,
-        title,
-        imageUrl,
-        description,
-        price
-    );
+    const product = new Product(title, imageUrl, price, description);
 
     product.save()
         .then(() => {
@@ -76,15 +70,17 @@ exports.postEditProduct = (req, res, next) => {
 
 // GET /admin/products
 exports.getProducts = (req, res, next) => {
-    Product.fetchAll()
-        .then(([rows]) => {
+    Product.fetchAll().then((products) => {
+         console.log(products);
             res.render("admin/products", {
-                prods: rows,
+                prods: products,
                 pageTitle: "Admin Products",
                 path: "/admin/products",
             });
+           
         })
         .catch(err => console.log(err));
+       
 };
 
 // POST /admin/delete-product

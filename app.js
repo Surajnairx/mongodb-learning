@@ -15,8 +15,8 @@ const errorController = require('./controllers/error');   //this is a middleware
 const mongoconnect = require('./util/db').mongoConnect;   //this is a middleware that will connect to the database
 
 
-// app.use('/admin', adminRoutes);
-// app.use(shopRoutes);
+app.use('/admin', adminRoutes);
+app.use(shopRoutes);
 app.use(errorController.get404);
 
 mongoconnect(() => {
