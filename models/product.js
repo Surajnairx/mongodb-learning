@@ -1,4 +1,5 @@
 const getDb = require('../util/db').getDb;
+const mongodb = require('mongodb');
 
 module.exports = class Product {
 
@@ -46,7 +47,7 @@ module.exports = class Product {
     // Find product by ID
     static findById(id) {
         const db = getDb();
-        return db.collection('products').findOne({ _id: id }).then(product => {
+        return db.collection('products').findOne({ _id: new mongodb.ObjectId(id) }).then(product => {
             console.log('Product found', product);
             return product;
         }).catch(err => {

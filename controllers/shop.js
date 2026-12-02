@@ -5,7 +5,7 @@ const Cart = require("../models/cart");
 // GET /products
 exports.getProducts = (req, res, next) => {
     Product.fetchAll()
-        .then(([products]) => {
+        .then((products) => {
             res.render("shop/product-list", {
                 prods: products,
                 pageTitle: "Shop",
@@ -20,13 +20,10 @@ exports.getProduct = (req, res, next) => {
     const productId = req.params.productId;
 
     Product.findById(productId)
-        .then(([rows]) => {
-            if (!rows.length) {
+        .then((product) => {
+            if (!product) {
                 return res.redirect("/");
             }
-
-            const product = rows[0];
-
             res.render("shop/product-detail", {
                 product: product,
                 pageTitle: product.title,
